@@ -1,0 +1,9 @@
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.7
+seaborn>=0.13
+scikit-learn>=1.4
+# 선택: 설치되어 있으면 모델 비교/SHAP 분석에 자동 포함
+xgboost
+lightgbm
+shap

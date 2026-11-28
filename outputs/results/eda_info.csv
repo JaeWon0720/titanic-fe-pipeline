@@ -1,0 +1,13 @@
+,dtype,non_null,n_unique
+PassengerId,int64,891,891
+Survived,int64,891,2
+Pclass,int64,891,3
+Name,object,891,891
+Sex,object,891,2
+Age,float64,714,88
+SibSp,int64,891,7
+Parch,int64,891,7
+Ticket,object,891,681
+Fare,float64,891,248
+Cabin,object,204,147
+Embarked,object,889,3

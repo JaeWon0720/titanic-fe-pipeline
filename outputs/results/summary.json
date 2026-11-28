@@ -1,0 +1,380 @@
+{
+  "n_rows": 891,
+  "n_cols": 12,
+  "eda": {
+    "shape": [
+      891,
+      12
+    ],
+    "missing_pct": {
+      "Cabin": 77.1,
+      "Age": 19.87,
+      "Embarked": 0.22
+    },
+    "target_counts": {
+      "0": 549,
+      "1": 342
+    },
+    "target_ratio": 0.3838,
+    "skew": {
+      "Age": 0.389,
+      "SibSp": 3.695,
+      "Parch": 2.749,
+      "Fare": 4.787
+    },
+    "outliers": [
+      {
+        "column": "Age",
+        "n_outliers": 11,
+        "pct": 1.54,
+        "lower": -6.69,
+        "upper": 64.81,
+        "max": 80.0
+      },
+      {
+        "column": "SibSp",
+        "n_outliers": 46,
+        "pct": 5.16,
+        "lower": -1.5,
+        "upper": 2.5,
+        "max": 8.0
+      },
+      {
+        "column": "Parch",
+        "n_outliers": 213,
+        "pct": 23.91,
+        "lower": 0.0,
+        "upper": 0.0,
+        "max": 6.0
+      },
+      {
+        "column": "Fare",
+        "n_outliers": 116,
+        "pct": 13.02,
+        "lower": -26.72,
+        "upper": 65.63,
+        "max": 512.3292
+      }
+    ],
+    "corr_with_target": {
+      "Sex_female": 0.543,
+      "Pclass": -0.338,
+      "HasCabin": 0.317,
+      "Fare": 0.257,
+      "Embarked_C": 0.168,
+      "Parch": 0.082,
+      "Age": -0.077,
+      "SibSp": -0.035
+    },
+    "survival_rate_by": {
+      "Pclass": {
+        "1": 0.63,
+        "2": 0.473,
+        "3": 0.242
+      },
+      "Sex": {
+        "female": 0.742,
+        "male": 0.189
+      },
+      "Embarked": {
+        "C": 0.554,
+        "Q": 0.39,
+        "S": 0.337
+      }
+    },
+    "sex_pclass_rate": {
+      "female-1": 0.968,
+      "female-2": 0.921,
+      "female-3": 0.5,
+      "male-1": 0.369,
+      "male-2": 0.157,
+      "male-3": 0.135
+    }
+  },
+  "derived_rates": {
+    "Title": {
+      "Master": [
+        0.575,
+        40
+      ],
+      "Miss": [
+        0.703,
+        185
+      ],
+      "Mr": [
+        0.157,
+        517
+      ],
+      "Mrs": [
+        0.794,
+        126
+      ],
+      "Rare": [
+        0.348,
+        23
+      ]
+    },
+    "FamilySize": {
+      "1": [
+        0.304,
+        537
+      ],
+      "2": [
+        0.553,
+        161
+      ],
+      "3": [
+        0.578,
+        102
+      ],
+      "4": [
+        0.724,
+        29
+      ],
+      "5": [
+        0.2,
+        15
+      ],
+      "6": [
+        0.136,
+        22
+      ],
+      "7": [
+        0.333,
+        12
+      ],
+      "8": [
+        0.0,
+        6
+      ],
+      "11": [
+        0.0,
+        7
+      ]
+    },
+    "AgeGroup": {
+      "Adult": [
+        0.416,
+        209
+      ],
+      "Child": [
+        0.574,
+        68
+      ],
+      "Senior": [
+        0.269,
+        26
+      ],
+      "Teen": [
+        0.489,
+        45
+      ],
+      "Unknown": [
+        0.294,
+        177
+      ],
+      "YoungAdult": [
+        0.369,
+        366
+      ]
+    },
+    "Deck": {
+      "A": [
+        0.467,
+        15
+      ],
+      "B": [
+        0.745,
+        47
+      ],
+      "C": [
+        0.593,
+        59
+      ],
+      "D": [
+        0.758,
+        33
+      ],
+      "E": [
+        0.75,
+        32
+      ],
+      "F": [
+        0.615,
+        13
+      ],
+      "G": [
+        0.5,
+        4
+      ],
+      "U": [
+        0.299,
+        688
+      ]
+    }
+  },
+  "split": {
+    "train": 712,
+    "test": 179
+  },
+  "models": [
+    "LogisticRegression",
+    "RandomForest",
+    "HistGradientBoosting"
+  ],
+  "dropna": {
+    "kept": 573,
+    "dropped": 139,
+    "surv_rate_kept": 0.403,
+    "surv_rate_dropped": 0.302
+  },
+  "impute_values_age": {
+    "mean": 29.81,
+    "median": 28.5,
+    "most_frequent": 22.0
+  },
+  "lr_iterations": {
+    "none": 884,
+    "standard": 50,
+    "minmax": 31,
+    "robust": 58
+  },
+  "n_features_onehot": 33,
+  "top_features_rf": {
+    "Age": 0.1399,
+    "FarePerPerson": 0.1329,
+    "Fare": 0.1272,
+    "Title_Mr": 0.089,
+    "Sex_female": 0.0807,
+    "Sex_male": 0.0799,
+    "Pclass": 0.0483,
+    "FamilySize": 0.0354
+  },
+  "selected_features": {
+    "RF Importance": [
+      "Pclass",
+      "Age",
+      "Fare",
+      "FamilySize",
+      "FarePerPerson",
+      "Sex_female",
+      "Sex_male",
+      "Title_Mr"
+    ],
+    "SelectKBest(MI)": [
+      "Pclass",
+      "Fare",
+      "FamilySize",
+      "FarePerPerson",
+      "Sex_female",
+      "Sex_male",
+      "Title_Mr",
+      "Title_Mrs"
+    ],
+    "RFE(LR)": [
+      "Pclass",
+      "Sex_female",
+      "Sex_male",
+      "Title_Master",
+      "Title_Mr",
+      "Deck_D",
+      "Deck_E",
+      "Deck_U"
+    ]
+  },
+  "gridsearch": {
+    "LogisticRegression": {
+      "best_params": {
+        "model__C": 1,
+        "preprocess__num__impute__strategy": "mean",
+        "preprocess__num__scale": "MinMaxScaler",
+        "select": "없음"
+      },
+      "best_cv_auc": 0.8706,
+      "n_candidates": 48
+    },
+    "RandomForest": {
+      "best_params": {
+        "model__max_depth": 6,
+        "model__max_features": 0.5,
+        "model__min_samples_leaf": 1,
+        "preprocess__num__impute__strategy": "median"
+      },
+      "best_cv_auc": 0.8894,
+      "n_candidates": 32
+    },
+    "HistGradientBoosting": {
+      "best_params": {
+        "model__l2_regularization": 0.0,
+        "model__learning_rate": 0.1,
+        "model__max_depth": 3,
+        "model__max_leaf_nodes": 15,
+        "preprocess__num__impute__strategy": "median"
+      },
+      "best_cv_auc": 0.8899,
+      "n_candidates": 32
+    }
+  },
+  "best": {
+    "experiment": "Exp-4",
+    "model": "HistGradientBoosting",
+    "cv_roc_auc": 0.8851,
+    "cv_accuracy": 0.8305,
+    "test_accuracy": 0.7989,
+    "test_precision": 0.7895,
+    "test_recall": 0.6522,
+    "test_f1": 0.7143,
+    "test_roc_auc": 0.8392
+  },
+  "best_confusion": [
+    [
+      98,
+      12
+    ],
+    [
+      24,
+      45
+    ]
+  ],
+  "permutation_importance": {
+    "Name": [
+      0.1476,
+      0.0291
+    ],
+    "Sex": [
+      0.0446,
+      0.0129
+    ],
+    "Pclass": [
+      0.0422,
+      0.0136
+    ],
+    "SibSp": [
+      0.027,
+      0.0083
+    ],
+    "Fare": [
+      0.0261,
+      0.0156
+    ],
+    "Age": [
+      0.0172,
+      0.0071
+    ],
+    "Cabin": [
+      0.0076,
+      0.0072
+    ],
+    "Parch": [
+      0.0061,
+      0.0065
+    ],
+    "Embarked": [
+      0.0021,
+      0.0058
+    ]
+  },
+  "n_features_for_90pct": 12,
+  "shap": "skipped: ModuleNotFoundError",
+  "runtime_sec": 328.4
+}
